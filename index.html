@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ICOM Rocket League 3v3</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050b16;
+    color: white;
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(3, 9, 20, 0.95);
+    border-bottom: 1px solid #1bcfff;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    color: #26d8ff;
+    font-style: italic;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #26d8ff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+
+    background:
+        radial-gradient(circle at center, #12476c 0%, #07182b 45%, #030711 100%);
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.small-title {
+    color: #36ddff;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 110px);
+    line-height: 0.9;
+    font-style: italic;
+    font-weight: 1000;
+    text-transform: uppercase;
+}
+
+h1 span {
+    color: #25d7ff;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 30px auto;
+    color: #b8d7e8;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.button {
+    display: inline-block;
+    background: #28d9ff;
+    color: #02101b;
+    padding: 16px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+
+.button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #28d9ff;
+}
+
+/* SECTIONS */
+
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 90px 25px;
+}
+
+.section-title {
+    font-size: 42px;
+    font-style: italic;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: #28d9ff;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg, #102b43, #071321);
+    border: 1px solid #164763;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.card h3 {
+    color: #28d9ff;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #b7cedb;
+    line-height: 1.6;
+}
+
+/* RULES */
+
+.rules {
+    display: grid;
+    gap: 15px;
+}
+
+.rule {
+    background: #0b1c2d;
+    border-left: 4px solid #28d9ff;
+    padding: 20px;
+    border-radius: 5px;
+    color: #d8edf6;
+}
+
+/* TEAM */
+
+.team {
+    max-width: 750px;
+    margin: auto;
+    background: linear-gradient(145deg, #0e2d47, #071422);
+    border: 1px solid #1a607d;
+    border-radius: 15px;
+    padding: 35px;
+}
+
+.player {
+    background: #050d18;
+    border: 1px solid #193b50;
+    padding: 18px;
+    margin-top: 12px;
+    border-radius: 7px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.player span {
+    color: #28d9ff;
+    font-weight: bold;
+}
+
+/* BRACKET */
+
+.bracket {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.match {
+    background: #0b1d2e;
+    border: 1px solid #1b526b;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.match h3 {
+    color: #28d9ff;
+    margin-bottom: 15px;
+}
+
+.team-name {
+    background: #06101b;
+    padding: 12px;
+    margin: 6px 0;
+    border-radius: 5px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    border-top: 1px solid #17384c;
+    color: #7895a5;
+}
+
+footer strong {
+    color: #28d9ff;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .bracket {
+        grid-template-columns: 1fr;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        ICOM ESPORTS
+    </div>
+
+    <div>
+        <a href="#tournament">Tournament</a>
+        <a href="#rules">Rules</a>
+        <a href="#team">Team</a>
+        <a href="#bracket">Bracket</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            ISLAMIC COLLEGE OF MELBOURNE
+        </div>
+
+        <h1>
+            ROCKET<br>
+            <span>LEAGUE</span>
+        </h1>
+
+        <h2>
+            3V3 TOURNAMENT
+        </h2>
+
+        <p>
+            Welcome to the ICOM Rocket League 3v3 Tournament.
+            Build your squad, hit the field and compete for the championship.
+        </p>
+
+        <a class="button" href="#tournament">
+            Enter Tournament
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- TOURNAMENT -->
+
+<section id="tournament">
+
+    <h2 class="section-title">
+        Tournament <span>HQ</span>
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>3V3 FORMAT</h3>
+
+            <p>
+                Teams consist of three players.
+                Work together, rotate, defend and score.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>LOCATION</h3>
+
+            <p>
+                Islamic College of Melbourne (ICOM).
+                Exact rooms and tournament times can be announced by the organisers.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>THE GOAL</h3>
+
+            <p>
+                Beat your opponents, advance through the tournament
+                and become the ICOM Rocket League champions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RULES -->
+
+<section id="rules">
+
+    <h2 class="section-title">
+        Tournament <span>Rules</span>
+    </h2>
+
+    <div class="rules">
+
+        <div class="rule">
+            ⚽ Every team must have 3 players.
+        </div>
+
+        <div class="rule">
+            🎮 Matches will use Rocket League.
+        </div>
+
+        <div class="rule">
+            🏆 Tournament format will be decided by the organisers.
+        </div>
+
+        <div class="rule">
+            🤝 Respect your opponents, teammates and staff.
+        </div>
+
+        <div class="rule">
+            📢 Official match times and rules will be announced by ICOM organisers.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TEAM -->
+
+<section id="team">
+
+    <h2 class="section-title">
+        Build Your <span>Squad</span>
+    </h2>
+
+    <div class="team">
+
+        <h2>
+            YOUR 3 PLAYERS
+        </h2>
+
+        <div class="player">
+            <strong>PLAYER 1</strong>
+            <span>YOUR NAME</span>
+        </div>
+
+        <div class="player">
+            <strong>PLAYER 2</strong>
+            <span>YOUR NAME</span>
+        </div>
+
+        <div class="player">
+            <strong>PLAYER 3</strong>
+            <span>YOUR NAME</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BRACKET -->
+
+<section id="bracket">
+
+    <h2 class="section-title">
+        Tournament <span>Bracket</span>
+    </h2>
+
+    <div class="bracket">
+
+        <div class="match">
+
+            <h3>QUARTER FINAL</h3>
+
+            <div class="team-name">
+                TEAM 1
+            </div>
+
+            <div class="team-name">
+                TEAM 2
+            </div>
+
+        </div>
+
+
+        <div class="match">
+
+            <h3>SEMI FINAL</h3>
+
+            <div class="team-name">
+                WINNER
+            </div>
+
+            <div class="team-name">
+                WINNER
+            </div>
+
+        </div>
+
+
+        <div class="match">
+
+            <h3>GRAND FINAL</h3>
+
+            <div class="team-name">
+                FINALIST
+            </div>
+
+            <div class="team-name">
+                FINALIST
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        <strong>ICOM ROCKET LEAGUE 3V3</strong>
+    </p>
+
+    <p style="margin-top:10px;">
+        Islamic College of Melbourne • School Esports
+    </p>
+
+    <p style="margin-top:15px; font-size:12px;">
+        This is a student tournament website concept.
+        Rocket League is a trademark of Epic Games/Psyonix.
+    </p>
+
+</footer>
+
+</body>
+</html>
